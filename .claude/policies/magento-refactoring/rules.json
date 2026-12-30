@@ -1,0 +1,118 @@
+{
+  "max_iterations": 3,
+  "minimum_php": "7.4",
+  "comments": {
+    "max_text_lines": 3,
+    "wrap_width": 120,
+    "license_pattern": "copyright|©|\\blicen[cs]e\\b|SPDX-|See COPYING\\.txt",
+    "directive_pattern": "^(!|eslint|prettier-ignore|@ts-|tslint|jshint|jscs|globals?\\s|istanbul|phpcs:|@?phpstan-|@?psalm-|@codingStandards|@codeCoverageIgnore|@SuppressWarnings|@?noinspection|stylelint|#?region\\b|#?endregion\\b|language=|@formatter|\\{?@inheritdoc|/?ko\\b|NOSONAR|webpack[A-Z]|@magento_import|@lang\\b)",
+    "non_english_pattern": "[\\u0400-\\u04FF]",
+    "guarded_annotations": {"@api": "error", "@deprecated": "error", "@see": "warning"},
+    "formats": {
+      "php": "php", "phtml": "php", "js": "js", "ts": "js", "jsx": "js", "tsx": "js", "mjs": "js",
+      "css": "css", "less": "less", "scss": "less", "xml": "xml", "xsd": "xml", "html": "html", "svg": "xml",
+      "graphqls": "graphql", "graphql": "graphql"
+    },
+    "formats_without_comments": ["json", "csv", "md", "txt", "lock", "png", "jpg", "jpeg", "gif", "webp", "ico", "woff", "woff2", "ttf", "eot", "otf", "pdf", "zip", "map", "mp4"],
+    "ignored_files": "\\.min\\.(js|css)$"
+  },
+  "provenance": {
+    "core_roots": ["vendor/magento", "lib/internal/Magento", "app/code/Magento"],
+    "minimum_shared_lines": 5,
+    "minimum_shared_ratio": 0.4,
+    "core_hint_pattern": "Copyright\\s*(©|\\(c\\))?.{0,20}(Magento|Adobe)|^\\s*namespace\\s+Magento\\\\"
+  },
+  "excluded_dirs": [".git", ".dev", ".idea", "vendor", "node_modules", "generated"],
+  "roles": {
+    "analyzer": {"writes": ["01-business.md", "02-technical.md", "03-usage.md", "04-reusability.md"], "code": false},
+    "planner": {"writes": ["05-refactoring-plan.md"], "code": false},
+    "implementer": {"writes": [], "code": true},
+    "comments-validator": {"writes": [], "code": false},
+    "validator": {"writes": ["06-refactoring-validation.md"], "code": false}
+  },
+  "reports": {
+    "05-refactoring-plan.md": {
+      "title": "План рефакторингу",
+      "sections": ["Мета та межі рефакторингу", "Поточні проблеми", "Цільова архітектура", "План реалізації", "Зворотна сумісність", "Матриця сумісності Magento та PHP", "Ризики та обмеження", "План тестування", "Критерії приймання"],
+      "step_id_pattern": "^\\*\\*Ідентифікатор:\\*\\* `?(R-\\d{2,})`?",
+      "step_fields": ["Ідентифікатор", "Проблема", "Обґрунтування", "Файли та компоненти", "Рішення", "Принципи проєктування", "Залежності", "Очікуваний результат", "Критерій приймання", "Спосіб перевірки"]
+    },
+    "06-refactoring-validation.md": {
+      "title": "Валідація рефакторингу",
+      "sections": ["Загальний результат", "Виконання плану рефакторингу", "Архітектура та принципи проєктування", "Magento Best Practices та стандарти коду", "Коментарі та неймінг", "Сумісність та регресії", "Результати Quality Gate", "Виявлені проблеми", "Необхідні виправлення", "Фінальний вердикт"],
+      "verdict_pattern": "^\\*\\*Вердикт:\\*\\* `?(APPROVED|BLOCKED)`?\\s*$"
+    }
+  },
+  "gate": {
+    "statuses": ["PASS", "FAIL", "NOT_RUN", "NOT_APPLICABLE"],
+    "timeout_seconds": 900,
+    "checks": {
+      "php_syntax": {"title": "PHP Syntax Check", "always_required": true},
+      "phpcs": {"title": "Magento Coding Standard / PHPCS", "required_by_default": true},
+      "php_compatibility": {"title": "PHPCompatibility", "required_by_default": true},
+      "static_analysis": {"title": "PHPStan", "required_by_default": false},
+      "unit_tests": {"title": "Unit Tests", "required_by_default": true},
+      "integration_tests": {"title": "Integration Tests", "required_by_default": false, "needs_approval": true},
+      "di_compile": {"title": "Magento DI Compilation", "required_by_default": false, "needs_approval": true},
+      "config_files": {"title": "XML та GraphQL", "always_required": true},
+      "comments": {"title": "Перевірка коментарів", "always_required": true},
+      "backward_compatibility": {"title": "Зворотна сумісність", "always_required": true},
+      "scenarios": {"title": "Сценарії використання", "always_required": true, "manual": true},
+      "scope": {"title": "Межі змін", "always_required": true},
+      "source_unchanged": {"title": "Незмінність модуля-донора", "always_required": true, "extraction_only": true},
+      "independence": {"title": "Незалежність від вихідного проєкту", "always_required": true, "extraction_only": true},
+      "readme": {"title": "README.md", "always_required": true, "extraction_only": true},
+      "isolated_compile": {"title": "DI Compilation у чистому Magento", "required_by_default": true, "extraction_only": true}
+    },
+    "php_after_minimum": {
+      "functions": ["str_contains", "str_starts_with", "str_ends_with", "get_debug_type", "get_resource_id", "fdiv", "preg_last_error_msg", "array_is_list", "enum_exists", "fsync", "fdatasync", "json_validate", "mb_str_pad", "str_increment", "str_decrement", "array_find", "array_find_key", "array_any", "array_all", "mb_trim", "mb_ltrim", "mb_rtrim", "mb_ucfirst", "mb_lcfirst", "array_first", "array_last"],
+      "classes": ["WeakMap", "Stringable", "ValueError", "UnhandledMatchError", "PhpToken", "Fiber", "UnitEnum", "BackedEnum", "SensitiveParameter", "Override"]
+    }
+  },
+  "extraction": {
+    "vendor": "Vendor",
+    "modes": ["plan", "generalize"],
+    "module_name_pattern": "^[A-Z][A-Za-z0-9]*$",
+    "categories": ["KEEP", "GENERALIZE", "EXCLUDE"],
+    "feature_columns": ["ID", "Функціональність", "Опис", "Категорія", "Обґрунтування", "Поточні залежності", "Цільова поведінка або причина виключення"],
+    "purpose_label": "Цільове призначення",
+    "traces_label": "Ознаки",
+    "project_traces": "проєкту",
+    "minimum_trace_length": 3,
+    "readme_sections": ["Overview", "Features", "Requirements", "Installation", "Configuration", "Usage"],
+    "readme_optional_section": "License",
+    "readme_max_lines": 150,
+    "secret_pattern": "(?:password|passwd|secret|token|(?:api|private|public)_?key)[\"']?\\s*(?:=>|[:=>])\\s*[\"']?(?=[A-Za-z+/=_-]*\\d)[A-Za-z0-9+/=_-]{16,}",
+    "criteria": {
+      "I-01": "Відповідність визначеному призначенню",
+      "I-02": "Реалізовано всю функціональність KEEP",
+      "I-03": "GENERALIZE перетворено коректно",
+      "I-04": "Функціональність EXCLUDE повністю відсутня",
+      "I-05": "Немає прямих залежностей від модуля-донора",
+      "I-06": "Немає транзитивних залежностей від кастомних модулів вихідного проєкту",
+      "I-07": "Немає проєктних атрибутів, сутностей, конфігурацій та бізнес-правил",
+      "I-08": "Немає необґрунтованих адаптерів та extension points",
+      "I-09": "Модель даних мінімальна",
+      "I-10": "Налаштування та встановлення незалежні",
+      "I-11": "Дотримано Magento Best Practices та спільних політик",
+      "I-12": "README.md коректний",
+      "I-13": "Модуль-донор не змінено"
+    }
+  },
+  "bash_deny": {
+    "all_roles": {
+      "\\bgit\\b[^|;&]*\\s(commit|push|merge|rebase|reset|checkout|switch|restore|stash|clean|cherry-pick|revert|am|apply|pull|update-ref|branch\\s+-[dDmM])\\b": "Git-операції, що змінюють історію або робоче дерево, заборонені",
+      "\\bcomposer\\b[^|;&]*\\s(install|update|require|remove|reinstall|global|upgrade|bump|config)\\b": "зміна Composer-залежностей заборонена",
+      "\\b(npm|yarn|pnpm)\\s+(i|install|add|remove|update|ci)\\b": "встановлення залежностей заборонене",
+      "bin/magento\\s+(?!(--version|list|help|module:status|config:show|dev:di:info|indexer:status|cache:status|queue:consumers:list|--help)\\b)": "bin/magento дозволено лише для читання; DI compile запускає quality_gate.py",
+      "\\b(mysql|mariadb|mysqldump)\\b|\\bwarden\\s+db\\b": "прямий доступ до бази даних заборонений",
+      "framework_update\\.py[^|;&]*\\s(apply|rollback|save)\\b": "систему рефакторингу не можна змінювати під час запуску",
+      "\\b(phpcbf|php-cs-fixer\\s+fix|rector\\s+process)\\b": "масове автоматичне форматування заборонене"
+    },
+    "readonly_roles": {
+      "(^|[\\s;&|(])(rm|mv|cp|tee|truncate|install|patch|dd|ln|chmod|chown|touch|rsync)\\s": "роль має доступ лише на читання",
+      "\\b(sed|perl)\\b[^|;&]*\\s-[a-zA-Z]*i": "роль має доступ лише на читання",
+      "comment_check\\.py[^|;&]*\\sfix\\b": "режим fix дозволений лише імплементатору"
+    }
+  }
+}
